@@ -1,0 +1,30 @@
+# Secrets and tokens
+.env
+*.env
+*.key
+*.pem
+*.token
+*.secret
+id_rsa
+id_rsa.pub
+
+# SSH and local credentials
+.ssh/
+.git-credentials
+
+# AI helper local files
+.gemini/
+.gemini*
+google-credentials*
+credentials.json
+
+# Logs and temporary files
+*.log
+*.tmp
+tmp/
+temp/
+
+# Node/Python cache
+node_modules/
+__pycache__/
+*.pyc
