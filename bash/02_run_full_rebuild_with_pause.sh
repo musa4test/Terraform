@@ -12,6 +12,7 @@ set -euo pipefail
 #   ./bash/02_run_full_rebuild_with_pause.sh check
 #   ./bash/02_run_full_rebuild_with_pause.sh run
 #   ./bash/02_run_full_rebuild_with_pause.sh run --yes
+#   START_AT=16 ./bash/02_run_full_rebuild_with_pause.sh run
 
 PROJECT_DIR="/root/git_project/sayeed"
 LOG_DIR="$PROJECT_DIR/run_logs"
@@ -55,6 +56,17 @@ STEPS=(
 
 ACTION="${1:-check}"
 AUTO_YES="${2:-}"
+
+# Resume support:
+# START_AT=1 means start from the beginning.
+# Example:
+#   START_AT=16 ./bash/02_run_full_rebuild_with_pause.sh run
+START_AT="${START_AT:-1}"
+
+if ! [[ "$START_AT" =~ ^[0-9]+$ ]]; then
+  echo "ERROR: START_AT must be a number."
+  exit 1
+fi
 
 mkdir -p "$LOG_DIR"
 cd "$PROJECT_DIR"
@@ -187,6 +199,12 @@ run_steps() {
     FILE="$PROJECT_DIR/bash/$SCRIPT"
     LOG_FILE="$LOG_DIR/rebuild_${RUN_ID}_${count}_${SCRIPT}.log"
 
+    if [ "$count" -lt "$START_AT" ]; then
+      echo "Skipping already completed step $count: $SCRIPT"
+      count=$((count + 1))
+      continue
+    fi
+
     if [ ! -f "$FILE" ]; then
       echo "ERROR: Missing script: $FILE"
       exit 1
@@ -246,6 +264,7 @@ case "$ACTION" in
     echo "./bash/02_run_full_rebuild_with_pause.sh check"
     echo "./bash/02_run_full_rebuild_with_pause.sh run"
     echo "./bash/02_run_full_rebuild_with_pause.sh run --yes"
+    echo "START_AT=16 ./bash/02_run_full_rebuild_with_pause.sh run"
     exit 1
     ;;
 esac
