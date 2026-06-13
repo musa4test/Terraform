@@ -39,6 +39,7 @@ STEPS=(
   "14_set_ceph_and_cluster_network_nested_nodes.sh|Set Ceph and cluster networks"
   "15_install_and_init_ceph_nested_cluster.sh|Install and initialize Ceph"
   "16_create_ceph_mon_mgr_on_all_nested_nodes.sh|Create Ceph MON and MGR"
+  "17a_fix_ceph_bootstrap_osd_keyring.sh|Fix Ceph bootstrap OSD keyring before OSD creation"
   "17_create_ceph_osds_on_sdb_nested_nodes.sh|Create Ceph OSDs"
   "18_create_ceph_pool_and_storage.sh|Create Ceph pool and RBD storage"
   "19_create_ha_test_vm_on_ceph_storage.sh|Create HA test VM on Ceph"
