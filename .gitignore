@@ -30,3 +30,4 @@ __pycache__/
 *.pyc
 evidence/
 local_ai_reviews/
+run_logs/
