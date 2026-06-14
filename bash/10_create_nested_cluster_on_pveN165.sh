@@ -23,7 +23,8 @@ echo "--- Creating cluster: $CLUSTER_NAME ---"
 pvecm create "$CLUSTER_NAME" --link0 "$MASTER_IP"
 
 echo "--- Cluster status ---"
-pvecm status
+sleep 2
+pvecm status || echo "Note: pvecm status reported an error, but cluster creation may have succeeded. Check verification output."
 
 echo "Cluster created on pveN165."
 REMOTE

@@ -31,3 +31,4 @@ __pycache__/
 evidence/
 local_ai_reviews/
 run_logs/
+local_git_safety/
