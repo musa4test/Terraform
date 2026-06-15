@@ -1,34 +1,27 @@
-# Secrets and tokens
-.env
-*.env
-*.key
+# Terraform local/generated files
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+.terraform.lock.hcl
+
+# Secrets and keys
 *.pem
-*.token
-*.secret
-id_rsa
-id_rsa.pub
+*.key
+*.env
+id_ed25519
+id_ed25519.pub
 
-# SSH and local credentials
-.ssh/
-.git-credentials
-
-# AI helper local files
-.gemini/
-.gemini*
-google-credentials*
-credentials.json
-
-# Logs and temporary files
+# Ansible/local logs
+*.retry
 *.log
-*.tmp
-tmp/
-temp/
-
-# Node/Python cache
-node_modules/
-__pycache__/
-*.pyc
-evidence/
-local_ai_reviews/
 run_logs/
+local_ai_reviews/
 local_git_safety/
+
+# Editor/system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

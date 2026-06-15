@@ -1,0 +1,191 @@
+============================================================
+H4 Nested Proxmox Final Evidence Snapshot
+Generated: Sat Jun 13 09:13:16 PM CEST 2026
+Controller host: s17
+============================================================
+
+===== Git status on s17 =====
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	bash/23_collect_final_evidence_snapshot.sh
+	evidence/
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+fdd95ba Add HA controlled migration test for VM 120
+da87c23 Add VM 120 to Proxmox HA management
+f7e8a42 Add Ceph VM migration test script
+3a6d45e Add HA test VM creation script on Ceph storage
+da9ffe2 Add Ceph pool and RBD storage setup script
+381e9bb Add Ceph OSD creation script for nested nodes
+b15a815 Add Ceph MON and MGR setup script for nested nodes
+7458de5 Add Ceph install and init script for nested cluster
+83af7b4 Add Ceph readiness and network setup scripts
+201d15a Add nested Proxmox cluster verification script
+
+===== Cluster status from pveN165 =====
+Cluster information
+-------------------
+Name:             h4nested
+Config Version:   3
+Transport:        knet
+Secure auth:      on
+
+Quorum information
+------------------
+Date:             Sat Jun 13 21:13:17 2026
+Quorum provider:  corosync_votequorum
+Nodes:            3
+Node ID:          0x00000001
+Ring ID:          1.d
+Quorate:          Yes
+
+Votequorum information
+----------------------
+Expected votes:   3
+Highest expected: 3
+Total votes:      3
+Quorum:           2  
+Flags:            Quorate 
+
+Membership information
+----------------------
+    Nodeid      Votes Name
+0x00000001          1 10.233.203.165 (local)
+0x00000002          1 10.233.203.166
+0x00000003          1 10.233.203.167
+
+===== Cluster nodes =====
+
+Membership information
+----------------------
+    Nodeid      Votes Name
+         1          1 pveN165 (local)
+         2          1 pveN166
+         3          1 pveN167
+
+===== Ceph status =====
+  cluster:
+    id:     ed431ed9-4f82-46df-a5c8-bcbb74cb6371
+    health: HEALTH_OK
+ 
+  services:
+    mon: 3 daemons, quorum pveN165,pveN166,pveN167 (age 31m) [leader: pveN165]
+    mgr: pveN165(active, since 37m), standbys: pveN166, pveN167
+    osd: 3 osds: 3 up (since 28m), 3 in (since 28m)
+ 
+  data:
+    pools:   2 pools, 33 pgs
+    objects: 7 objects, 577 KiB
+    usage:   81 MiB used, 120 GiB / 120 GiB avail
+    pgs:     33 active+clean
+ 
+
+===== Ceph OSD tree =====
+ID  CLASS  WEIGHT   TYPE NAME         STATUS  REWEIGHT  PRI-AFF
+-1         0.11728  root default                               
+-3         0.03909      host pveN165                           
+ 0    hdd  0.03909          osd.0         up   1.00000  1.00000
+-5         0.03909      host pveN166                           
+ 1    hdd  0.03909          osd.1         up   1.00000  1.00000
+-7         0.03909      host pveN167                           
+ 2    hdd  0.03909          osd.2         up   1.00000  1.00000
+
+===== Ceph pools =====
+pool 1 '.mgr' replicated size 3 min_size 2 crush_rule 0 object_hash rjenkins pg_num 1 pgp_num 1 autoscale_mode on last_change 19 flags hashpspool stripe_width 0 pg_num_max 32 pg_num_min 1 application mgr read_balance_score 3.00
+pool 2 'h4-ceph-pool' replicated size 3 min_size 2 crush_rule 0 object_hash rjenkins pg_num 32 pgp_num 32 autoscale_mode warn last_change 26 flags hashpspool,selfmanaged_snaps stripe_width 0 application rbd read_balance_score 1.31
+
+
+===== Proxmox storage status =====
+Name               Type     Status     Total (KiB)      Used (KiB) Available (KiB)        %
+h4-ceph-rbd         rbd     active        39814350               2        39814348    0.00%
+local               dir     active        15157128         4719144         9646228   31.13%
+local-lvm       lvmthin     active        13402112               0        13402112    0.00%
+
+===== HA configuration =====
+vm:120
+	state started
+
+
+===== HA status =====
+quorum OK
+master pveN165 (active, Sat Jun 13 21:13:14 2026)
+fencing armed (CRM watchdog active)
+lrm pveN165 (active, watchdog active, Sat Jun 13 21:13:18 2026)
+lrm pveN166 (active, watchdog active, Sat Jun 13 21:13:18 2026)
+lrm pveN167 (active, watchdog active, Sat Jun 13 21:13:19 2026)
+service vm:120 (pveN165, started)
+
+===== VM 120 config owner check =====
+VM 120 config owner: pveN165
+
+===== VM 120 config =====
+agent: enabled=0
+boot: order=scsi0
+cores: 1
+cpu: host
+memory: 512
+meta: creation-qemu=11.0.0,ctime=1781376732
+name: ha-test-ceph-vm
+net0: virtio=BC:24:11:D0:93:71,bridge=vmbr0,firewall=0
+onboot: 0
+ostype: l26
+scsi0: h4-ceph-rbd:vm-120-disk-0,size=4G
+scsihw: virtio-scsi-single
+smbios1: uuid=fd8e7a5a-905c-4b47-9036-5da7a09a3301
+vmgenid: b506f9c6-fffc-4c06-bdd6-7eb3ddff2e1d
+
+===== VM 120 status =====
+status: running
+
+===== Network check on all nested nodes =====
+--- 10.233.203.165 ---
+pveN165
+ens19            UP             192.168.10.165/24 fe80::be24:11ff:fe7c:80cb/64 
+ens20            UP             172.16.10.165/24 fe80::be24:11ff:fe41:848d/64 
+vmbr0            UP             10.233.203.165/24 fe80::be24:11ff:fec7:2c0a/64 
+
+--- 10.233.203.166 ---
+pveN166
+ens19            UP             192.168.10.166/24 fe80::be24:11ff:feb4:b9f8/64 
+ens20            UP             172.16.10.166/24 fe80::be24:11ff:fe4f:b282/64 
+vmbr0            UP             10.233.203.166/24 fe80::be24:11ff:fe69:38fe/64 
+
+--- 10.233.203.167 ---
+pveN167
+nic1             UP             192.168.10.167/24 fe80::be24:11ff:fe88:bbf8/64 
+nic2             UP             172.16.10.167/24 fe80::be24:11ff:fe82:f4de/64 
+vmbr0            UP             10.233.203.167/24 fe80::be24:11ff:fe1a:e05b/64 
+
+===== Script list in Git project =====
+total 92K
+-rwxr-xr-x 1 root root  277 Jun 13 15:25 00_check_s17.sh
+-rwxr-xr-x 1 root root  230 Jun 13 15:28 01_check_network.sh
+-rwxr-xr-x 1 root root 1.9K Jun 13 19:45 03_prepare_repos_nested_pve_nodes.sh
+-rwxr-xr-x 1 root root  729 Jun 13 19:48 04_setup_ssh_keys_nested_pve_nodes.sh
+-rwxr-xr-x 1 root root  912 Jun 13 19:47 05_verify_nested_pve_nodes.sh
+-rwxr-xr-x 1 root root 1.6K Jun 13 19:54 06_create_terraform_api_token_nested_pve.sh
+-rwxr-xr-x 1 root root  411 Jun 13 20:10 07_verify_ssh_only_nested_pve_nodes.sh
+-rwxr-xr-x 1 root root  858 Jun 13 20:11 08_set_hosts_nested_pve_nodes.sh
+-rwxr-xr-x 1 root root 1.2K Jun 13 20:14 09_reboot_verify_nested_pve_nodes.sh
+-rwxr-xr-x 1 root root  667 Jun 13 20:19 10_create_nested_cluster_on_pveN165.sh
+-rwxr-xr-x 1 root root  815 Jun 13 20:21 11_join_pveN166_pveN167_to_nested_cluster.sh
+-rwxr-xr-x 1 root root  675 Jun 13 20:23 12_verify_nested_cluster_status.sh
+-rwxr-xr-x 1 root root 1.1K Jun 13 20:25 13_check_ceph_readiness_nested_cluster.sh
+-rwxr-xr-x 1 root root 1.6K Jun 13 20:29 14_set_ceph_and_cluster_network_nested_nodes.sh
+-rwxr-xr-x 1 root root 1.4K Jun 13 20:33 15_install_and_init_ceph_nested_cluster.sh
+-rwxr-xr-x 1 root root 1.1K Jun 13 20:41 16_create_ceph_mon_mgr_on_all_nested_nodes.sh
+-rwxr-xr-x 1 root root 1.2K Jun 13 20:44 17_create_ceph_osds_on_sdb_nested_nodes.sh
+-rwxr-xr-x 1 root root 1.4K Jun 13 20:49 18_create_ceph_pool_and_storage.sh
+-rwxr-xr-x 1 root root 1.4K Jun 13 20:52 19_create_ha_test_vm_on_ceph_storage.sh
+-rwxr-xr-x 1 root root 3.0K Jun 13 20:57 20_test_vm_migration_between_nested_nodes.sh
+-rwxr-xr-x 1 root root 1.2K Jun 13 21:02 21_add_vm120_to_ha_and_verify.sh
+-rwxr-xr-x 1 root root 1.8K Jun 13 21:07 22_test_ha_controlled_migration_vm120.sh
+-rwxr-xr-x 1 root root 2.3K Jun 13 21:13 23_collect_final_evidence_snapshot.sh
+
+============================================================
+Evidence snapshot completed
+============================================================
